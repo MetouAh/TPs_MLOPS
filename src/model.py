@@ -19,4 +19,4 @@ def build_model():
 
 def get_data_split():
     X, y = load_data()
-    return train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+    return train_test_split(X, y, test_size=0.3, random_state=42, stratify=y)
