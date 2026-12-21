@@ -1,0 +1,27 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+mlflow.db*
+mlruns/
+mlartifacts/
+
+# Python
+.pytest_cache/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets
+.env
+.env.local
+
+# MLflow
+mlflow.db*
+mlruns/
+mlartifacts/
+
+# Temporary files
+*.log

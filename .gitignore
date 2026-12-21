@@ -3,3 +3,25 @@ venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets
+.env
+.env.local
+
+# MLflow
+mlflow.db*
+mlruns/
+mlartifacts/
+
+# DVC cache
+**/.dvc/cache/
+**/.dvc/tmp/
+
+# Temporary files
+*.log

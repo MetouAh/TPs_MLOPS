@@ -1,0 +1,51 @@
+services:
+  mlflow:
+    build: .
+    container_name: tp7-mlflow
+    command:
+      - mlflow
+      - server
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --backend-store-uri
+      - sqlite:////mlflow/mlflow.db
+      - --artifacts-destination
+      - /mlartifacts
+      - --allowed-hosts
+      - "localhost:5002,127.0.0.1:5002,mlflow:5000"
+    ports:
+      - "127.0.0.1:5002:5000"
+    volumes:
+      - mlflow_data:/mlflow
+      - mlflow_artifacts:/mlartifacts
+
+  api:
+    build: .
+    container_name: tp7-api
+    ports:
+      - "127.0.0.1:8002:8000"
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MODEL_NAME: "Breast Cancer Classifier"
+      MODEL_ALIAS: champion
+    depends_on:
+      - mlflow
+
+  prometheus:
+    image: prom/prometheus
+    container_name: tp7-prometheus
+    ports:
+      - "127.0.0.1:9091:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./alert_rules.yml:/etc/prometheus/alert_rules.yml:ro
+      - prometheus_data:/prometheus
+    depends_on:
+      - api
+
+volumes:
+  mlflow_data:
+  mlflow_artifacts:
+  prometheus_data:
