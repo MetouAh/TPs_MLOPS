@@ -1,5 +1,8 @@
 # Travaux pratiques MLOps
 
+## nom: Fatimetou Ahmed Mina
+## matricule: c34607
+
 ## Présentation
 
 Ce dépôt regroupe sept travaux pratiques consacrés à la mise en œuvre des concepts, méthodes et outils du MLOps.
